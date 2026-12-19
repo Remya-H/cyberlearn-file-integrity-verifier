@@ -1,5 +1,7 @@
 # CyberLearn File Integrity Verifier
 
+[![CyberLearn File Integrity Verifier application preview](cyberlearn-verifier-preview.jpg)](https://remya-h.github.io/cyberlearn-file-integrity-verifier/)
+
 ## Launch the application
 
 **[Open the live File Integrity Verifier →](https://remya-h.github.io/cyberlearn-file-integrity-verifier/)** — no installation or account required.
