@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>File Integrity Verifier | CyberLearn</title>
+<style>
+:root{color-scheme:light;--ink:#172c3c;--muted:#536679;--line:#d9e4e8;--teal:#00695e;--bg:#f4f8fa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}header{background:#112d3b;color:white}header .inner{max-width:1040px;margin:auto;padding:21px 25px;display:flex;justify-content:space-between;align-items:center;font-weight:650;letter-spacing:.02em}header small{font-weight:400;color:#b9dcd8}main{max-width:1040px;margin:auto;padding:35px 25px 55px}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.045em;line-height:1.15;margin:0 0 11px}p{margin:0 0 15px}.intro{max-width:740px;color:var(--muted);font-size:1.05rem}.privacy{display:flex;align-items:center;gap:10px;background:#e5f3f0;border:1px solid #badfd7;color:#195e54;padding:12px 15px;border-radius:10px;margin:22px 0}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:25px;box-shadow:0 2px 12px #1c374408}h2{font-size:1.21rem;line-height:1.25;margin:0 0 15px}h3{font-size:1rem;margin:0 0 8px}label,legend{font-weight:650;display:block;margin-bottom:7px}fieldset{border:0;padding:0;margin:0 0 23px;min-width:0}.modes{display:flex;flex-direction:column;gap:7px}.mode{display:flex;align-items:center;gap:8px;font-weight:500;margin:0}.mode input{accent-color:var(--teal)}.field{margin-bottom:20px}.drop{border:1px dashed #87aeb1;background:#f6fafb;border-radius:10px;padding:15px}.drop:focus-within{outline:2px solid var(--teal);outline-offset:2px}input[type=file]{max-width:100%;font:inherit;color:var(--muted);font-size:.9rem}input::file-selector-button{border:0;background:#e0ecee;color:#214855;padding:8px 12px;border-radius:6px;font:inherit;font-weight:600;margin-right:8px;cursor:pointer}textarea{width:100%;border:1px solid #a5b6bf;border-radius:8px;padding:10px;font:14px/1.5 ui-monospace,monospace;resize:vertical;min-height:80px;color:var(--ink)}.hint{font-size:.85rem;color:var(--muted);margin:6px 0 0}button{font:inherit;font-weight:650;padding:11px 15px;border-radius:8px;cursor:pointer;border:1px solid transparent}button.primary{background:var(--teal);color:white}button.secondary{background:white;border-color:#b8c9d0;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #007a70;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px}.status{border-radius:10px;padding:14px 15px;background:#f0f5f7;border:1px solid #e0eaed;margin-bottom:17px}.status.good{background:#e4f6ed;border-color:#addac4;color:#11593d}.status.bad{background:#feeeee;border-color:#efb7b7;color:#942e2e}.status.neutral{background:#e7f3fa;border-color:#c2deef;color:#214d68}.status strong{display:block;font-size:1.1rem;margin-bottom:5px}.status p{margin:0;font-size:.91rem}dl{margin:0 0 15px}dt{color:var(--muted);font-size:.77rem;font-weight:650;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px}dd{margin:0;overflow-wrap:anywhere}.hash{font:13px/1.6 ui-monospace,monospace;background:#f1f5f6;border-radius:7px;padding:10px;overflow-wrap:anywhere;word-break:break-all}.note{border-top:1px solid var(--line);margin-top:19px;padding-top:15px;font-size:.85rem;color:var(--muted)}.about{margin-top:19px;color:var(--muted);font-size:.9rem;max-width:850px}.about strong{color:var(--ink)}footer{max-width:1040px;margin:auto;padding:0 25px 25px;color:var(--muted);font-size:.8rem}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:25px 16px 40px}.card{padding:19px}header .inner{padding:15px 16px}}
+</style>
+</head>
+<body>
+<header><div class="inner"><span>CyberLearn</span><small>Security tools · v1.0</small></div></header>
+<main>
+<h1>File Integrity Verifier</h1>
+<p class="intro">Calculate a SHA-256 fingerprint, compare files, or check a file against a trusted checksum to detect changes in its contents.</p>
+<div class="privacy"><strong>Local processing.</strong> Your selected files are not uploaded or stored by this tool.</div>
+<div class="grid">
+<section class="card" aria-labelledby="setup-title">
+<h2 id="setup-title">Verification setup</h2>
+<fieldset><legend>Choose a method</legend>
+<div class="modes">
+<label class="mode"><input type="radio" name="mode" value="hash" checked> Generate a SHA-256 checksum</label>
+<label class="mode"><input type="radio" name="mode" value="verify"> Verify against a known checksum</label>
+<label class="mode"><input type="radio" name="mode" value="compare"> Compare two files</label>
+</div></fieldset>
+<div class="field"><label for="file">Select file</label><div class="drop"><input id="file" type="file"></div><p class="hint">Any file type, up to 100 MiB per file.</p></div>
+<div class="field" id="expected-field" hidden><label for="expected">Trusted SHA-256 checksum</label><textarea id="expected" spellcheck="false" autocomplete="off" placeholder="Paste a 64-character hexadecimal checksum"></textarea><p class="hint">Obtain this checksum from a trusted, independent source.</p></div>
+<div class="field" id="reference-field" hidden><label for="reference">Select reference file</label><div class="drop"><input id="reference" type="file"></div><p class="hint">Use a known-good copy to check against.</p></div>
+<div class="actions"><button class="primary" id="run" type="button">Generate checksum</button><button class="secondary" id="reset" type="button">Clear</button></div>
+</section>
+<section class="card" aria-labelledby="results-title">
+<h2 id="results-title">Results</h2>
+<div class="status" id="status" role="status" aria-live="polite"><strong id="status-title">Ready to check</strong><p id="status-description">Select a method and file to get started.</p></div>
+<div id="details" hidden>
+<dl><dt>File</dt><dd id="result-name"></dd><dt>Size (bytes)</dt><dd id="result-size"></dd><dt>Calculated SHA-256</dt><dd class="hash" id="result-hash"></dd>
+<div id="comparison-details" hidden><dt id="reference-label">Reference checksum</dt><dd class="hash" id="reference-hash"></dd></div>
+<dt>Checked at (UTC)</dt><dd id="result-time"></dd></dl>
+<div class="actions"><button class="secondary" id="copy" type="button">Copy checksum</button><button class="secondary" id="download" type="button">Save report</button></div><p class="hint" id="copy-feedback" aria-live="polite"></p>
+</div>
+<p class="note">A matching checksum indicates matching file contents, not that the file is safe, authentic or from a trusted publisher.</p>
+</section>
+</div>
+<p class="about"><strong>How to use this in security:</strong> compare a downloaded file with a published checksum, verify evidence against a previously recorded baseline, or check whether two copies are identical. A mismatch establishes a difference in content, but does not identify its cause.</p>
+</main>
+<footer>CyberLearn · File Integrity Verifier · SHA-256 using the browser's Web Crypto API</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const LIMIT = 100 * 1024 * 1024;
+const els = { file:$('file'), reference:$('reference'), expected:$('expected'), run:$('run'), reset:$('reset'), details:$('details') };
+let result = null, generation = 0;
+const mode = () => document.querySelector('input[name="mode"]:checked').value;
+function status(title, description, kind=''){
+  $('status').className='status'+(kind?' '+kind:''); $('status-title').textContent=title; $('status-description').textContent=description;
+}
+function invalidate(){
+  generation++; result=null; els.details.hidden=true; els.run.disabled=false;
+  $('copy-feedback').textContent=''; status('Ready to check','Select a method and file to get started.');
+}
+function configure(){
+  invalidate(); const m=mode();
+  $('expected-field').hidden=m!=='verify'; $('reference-field').hidden=m!=='compare';
+  els.run.textContent={hash:'Generate checksum',verify:'Verify file',compare:'Compare files'}[m];
+}
+function validateFile(file,label){
+  if(!file) throw new Error('Select '+label+'.');
+  if(file.size>LIMIT) throw new Error(label+' exceeds the 100 MiB limit.');
+}
+async function hashFile(file){
+  if(!globalThis.crypto?.subtle) throw new Error('Web Crypto is unavailable. Open the tool in a modern browser from a secure context (HTTPS, localhost or a supported local file).');
+  const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+  return Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+}
+async function run(){
+  invalidate(); const token=generation; const m=mode(); const file=els.file.files[0]; const reference=els.reference.files[0];
+  let expected=els.expected.value.trim().toLowerCase();
+  try{
+    validateFile(file,'a file');
+    if(m==='verify'&&!/^[a-f0-9]{64}$/.test(expected)) throw new Error('Enter exactly 64 hexadecimal characters for the SHA-256 checksum.');
+    if(m==='compare') validateFile(reference,'a reference file');
+    els.run.disabled=true; status('Calculating…','Reading file contents and generating SHA-256.','neutral');
+    const computed=await hashFile(file);
+    if(token!==generation)return;
+    if(m==='compare') expected=await hashFile(reference);
+    if(token!==generation)return;
+    const outcome=m==='hash'?'CHECKSUM GENERATED':computed===expected?'MATCH':'MISMATCH';
+    result={tool:'CyberLearn File Integrity Verifier',version:'1.0',algorithm:'SHA-256',method:m,checked_at_utc:new Date().toISOString(),file:{name:file.name,bytes:file.size,sha256:computed},outcome};
+    if(m!=='hash') result.reference=m==='compare'?{name:reference.name,bytes:reference.size,sha256:expected}:{sha256:expected};
+    $('result-name').textContent=file.name; $('result-size').textContent=file.size.toLocaleString('en-GB'); $('result-hash').textContent=computed; $('result-time').textContent=result.checked_at_utc;
+    $('comparison-details').hidden=m==='hash'; $('reference-label').textContent=m==='compare'?'Reference: '+reference.name:'Trusted reference checksum'; $('reference-hash').textContent=m==='hash'?'':expected; els.details.hidden=false;
+    if(outcome==='CHECKSUM GENERATED') status('Checksum generated','Save the checksum as a baseline for future checks.','neutral');
+    else if(outcome==='MATCH') status('Match','The calculated and reference SHA-256 checksums are identical.','good');
+    else status('Mismatch','The calculated and reference checksums differ. Investigate the source of this difference.','bad');
+  }catch(error){if(token===generation)status('Unable to complete',error.message||'File could not be read.','bad');}
+  finally{if(token===generation)els.run.disabled=false;}
+}
+document.querySelectorAll('input[name="mode"]').forEach(e=>e.addEventListener('change',configure));
+[els.file,els.reference].forEach(e=>e.addEventListener('change',invalidate)); els.expected.addEventListener('input',invalidate);
+els.run.addEventListener('click',run); els.reset.addEventListener('click',()=>{els.file.value='';els.reference.value='';els.expected.value='';invalidate();});
+$('copy').addEventListener('click',async()=>{
+  if(!result)return;
+  try{await navigator.clipboard.writeText(result.file.sha256);$('copy-feedback').textContent='Checksum copied.';}
+  catch{const range=document.createRange();range.selectNodeContents($('result-hash'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);$('copy-feedback').textContent='Checksum selected. Use Ctrl+C or Command+C to copy.';}
+});
+$('download').addEventListener('click',()=>{
+  if(!result)return;
+  const report={...result,limitations:'This is a locally generated, unauthenticated report. A checksum match does not establish safety or authenticity.'};
+  const blob=new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cyberlearn-integrity-report.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+});
+configure();
+</script>
+</body>
+</html>
