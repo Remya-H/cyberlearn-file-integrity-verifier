@@ -1,5 +1,14 @@
 # CyberLearn File Integrity Verifier
 
+## Launch the application
+
+**[Open the live File Integrity Verifier →](https://remya-h.github.io/cyberlearn-file-integrity-verifier/)** — no installation or account required.
+
+**[Download v1.0.0 (ZIP)](https://github.com/Remya-H/cyberlearn-file-integrity-verifier/archive/refs/tags/v1.0.0.zip)** · [Release notes](https://github.com/Remya-H/cyberlearn-file-integrity-verifier/releases/tag/v1.0.0) · [Application source](index.html)
+
+To run offline: download and extract the ZIP, then open `index.html` in a compatible browser. The ZIP includes the MIT licence.
+
+
 A lightweight, browser-based SHA-256 file integrity tool for security professionals, students and anyone who needs to check whether file contents have changed.
 
 ## Features
@@ -54,3 +63,26 @@ node browser-test.cjs
 Part of the CyberLearn security learning initiative. Version 1.0 is deliberately scoped to on-demand SHA-256 verification. Possible future work: multi-file manifests, baseline history, streaming hashing for larger files, and signed reports.
 
 Built with AI-assisted development. Review the implementation and security boundaries before relying on it in a production or regulated environment.
+
+
+## Delivery plan and product roadmap
+
+Release baseline: **19 December 2026**. Future dates below are proposed, subject to feedback and capacity.
+
+| Workstream | Milestone | Dependency | Target | Status |
+|---|---|---|---|---|
+| Scope and build | Standalone SHA-256 verifier and documentation | Requirements | 19 Dec 2026 | Done |
+| Validation | Eight manual acceptance cases; Node logic tests | Build | 19 Dec 2026 | Done |
+| Assurance | Security review and MIT licence | Validation | 19 Dec 2026 | Done |
+| Release | Public repository, tagged release, HTTPS deployment | Approval | 19 Dec 2026 | Done |
+| Adoption | Announce and gather feedback | Release | Dec 2026 (proposed) | To do |
+| Quality | Complete automated browser and accessibility checks | Build | Jan 2027 (proposed) | To do |
+| v1.1 | Agree scope, implement and test prioritised improvements | Feedback and quality checks | Jan 2027 (proposed) | Planned |
+| v1.2 | Explore multi-file manifests and baseline workflow | v1.1 and user demand | Feb–Mar 2027 (proposed) | Discovery |
+| Future | Assess streaming hashes for larger files and signed reports | Feasibility and security review | TBD | Backlog |
+
+Release gates: agreed scope, acceptance evidence, security/privacy review, documented limitations, versioned release and hosted smoke check.
+
+See [TEST_PLAN.md](TEST_PLAN.md), [SECURITY_REVIEW.md](SECURITY_REVIEW.md), [MIT licence](LICENSE) and [release history](https://github.com/Remya-H/cyberlearn-file-integrity-verifier/releases).
+
+Feedback: [raise an issue](https://github.com/Remya-H/cyberlearn-file-integrity-verifier/issues) with reproduction steps or improvement suggestions. Please do not include sensitive files, names or checksums.
